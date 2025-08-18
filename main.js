@@ -21,38 +21,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // hero js
-// Subtle float animation for ellipse dots + gentle parallax on mouse
-// (function () {
-//   const wrap = document.querySelector('.ellipse-wrap');
-//   const ring = document.querySelector('.ellipse-ring');
-//   const dots = document.querySelectorAll('.dot');
-
-//   // Float dots
-//   let t = 0;
-//   function tick() {
-//     t += 0.015;
-//     dots.forEach((d, i) => {
-//       const amp = i % 2 ? 6 : 10;
-//       const y = Math.sin(t + i) * amp;
-//       d.style.transform = `translateY(${y}px)`;
-//     });
-//     requestAnimationFrame(tick);
-//   }
-//   if (wrap) requestAnimationFrame(tick);
-
-//   // Parallax on mouse (desktop)
-//   if (wrap && window.matchMedia('(hover:hover)').matches) {
-//     wrap.addEventListener('mousemove', (e) => {
-//       const r = wrap.getBoundingClientRect();
-//       const cx = (e.clientX - (r.left + r.width/2)) / r.width;
-//       const cy = (e.clientY - (r.top + r.height/2)) / r.height;
-//       ring.style.transform = `rotate(-12deg) translate(${cx*6}px, ${cy*6}px)`;
-//     });
-//     wrap.addEventListener('mouseleave', () => {
-//       ring.style.transform = 'rotate(-12deg)';
-//     });
-//   }
-// })();
 document.addEventListener("DOMContentLoaded", () => {
   const dots = document.querySelectorAll(".ellipse .dot");
   let t = 0;
@@ -170,3 +138,70 @@ document.addEventListener("DOMContentLoaded", () => {
 
   leaders.forEach(leader => observer.observe(leader));
 });
+
+// carere tabs js
+  // Toggle Other Role field
+  document.getElementById('role').addEventListener('change', function() {
+    document.getElementById('otherRoleWrap').classList.toggle('d-none', this.value !== 'Other');
+  });
+
+  // Toggle Other Location field
+  document.getElementById('living').addEventListener('change', function() {
+    document.getElementById('otherLocationWrap').classList.toggle('d-none', this.value !== 'Others (Outside UAE)');
+  });
+
+  // Form validation
+  (() => {
+    'use strict';
+    const forms = document.querySelectorAll('.needs-validation');
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', e => {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+  })();
+  // fanincila page js
+  // Counter-up for trust metrics
+const counters = document.querySelectorAll('.fs-metric__num');
+counters.forEach(el => {
+  const target = +el.getAttribute('data-count');
+  let curr = 0;
+  const step = Math.max(1, Math.floor(target / 120));
+  const tick = () => {
+    curr += step;
+    if (curr >= target) { el.textContent = target; return; }
+    el.textContent = curr;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fs-tile, .fs-cap, .fs-step__body, .fs-quote__card, .fs-acc').forEach(el => {
+  el.classList.add('fs-reveal');
+  observer.observe(el);
+});
+
+// security consutant
+// Simple scroll animation
+document.addEventListener("scroll", function() {
+  const cards = document.querySelectorAll(".service-card");
+  cards.forEach(card => {
+    const cardPos = card.getBoundingClientRect().top;
+    if (cardPos < window.innerHeight - 100) {
+      card.classList.add("animate__fadeInUp");
+    }
+  });
+});
+
+// instuite
